@@ -4,10 +4,10 @@ import { FC, useLayoutEffect, useMemo } from 'react';
 import { Card, Icon, useStyles2 } from '@grafana/ui';
 import { useGrafana } from 'app/core/context/GrafanaContext';
 import { PMM_ADD_INSTANCE_PAGE } from 'app/percona/shared/components/PerconaBootstrapper/PerconaNavigation/PerconaNavigation.constants';
-import { Databases } from 'app/percona/shared/core';
 
 import { InstanceAvailableType, InstanceTypesExtra } from '../../panel.types';
 
+import { instanceList } from './AddInstance.constants';
 import { Messages } from './AddInstance.messages';
 import { getStyles } from './AddInstance.styles';
 import { AddInstanceProps, InstanceListItem, SelectInstanceProps } from './AddInstance.types';
@@ -29,18 +29,8 @@ export const SelectInstance: FC<SelectInstanceProps> = ({ type, icon, selectInst
 export const AddInstance: FC<AddInstanceProps> = ({ selectedInstanceType, onSelectInstanceType, showAzure }) => {
   const styles2 = useStyles2(getStyles);
   const { chrome } = useGrafana();
-  const instanceList = useMemo<InstanceListItem[]>(
-    () => [
-      { type: InstanceTypesExtra.rds, title: Messages.titles.rds },
-      { type: Databases.mysql, title: Messages.titles.mysql, icon: 'pfw-database-mysql' },
-      { type: Databases.mongodb, title: Messages.titles.mongodb, icon: 'pfw-database-mongodb' },
-      { type: Databases.postgresql, title: Messages.titles.postgresql, icon: 'pfw-database-postgresql' },
-      { type: Databases.proxysql, title: Messages.titles.proxysql, icon: 'pfw-database-proxysql' },
-      { type: Databases.haproxy, title: Messages.titles.haproxy, icon: 'pfw-database-haproxy' },
-      { type: Databases.valkey, title: Messages.titles.valkey, icon: 'pfw-database-valkey' },
-      { type: InstanceTypesExtra.external, title: Messages.titles.external },
-      { type: InstanceTypesExtra.azure, title: Messages.titles.azure, isHidden: !showAzure },
-    ],
+  const items = useMemo<InstanceListItem[]>(
+    () => [...instanceList, { type: InstanceTypesExtra.azure, title: Messages.titles.azure, isHidden: !showAzure }],
     [showAzure]
   );
 
@@ -62,7 +52,7 @@ export const AddInstance: FC<AddInstanceProps> = ({ selectedInstanceType, onSele
   return (
     <section className={styles2.Content}>
       <nav className={styles2.NavigationPanel}>
-        {instanceList
+        {items
           .filter(({ isHidden }) => !isHidden)
           .map((item) => (
             <SelectInstance
