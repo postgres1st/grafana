@@ -1,7 +1,10 @@
 ---
+# Disabled on pull requests: this runs upstream's pmm-qa end-to-end suite, which needs
+# secrets.ROBOT_TOKEN (not set in this fork) and does not apply to the PostgreSQL-only build.
+# Run it by hand from the Actions tab if ever needed.
 name: UI Tests
 on:
-  pull_request:
+  workflow_dispatch:
 
 jobs:
   test:
