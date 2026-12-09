@@ -14,7 +14,13 @@ export interface BrandComponentProps {
 export const LoginLogo: FC<BrandComponentProps & { logo?: string }> = ({ className, logo }) => {
   // return <img className={className} src={`${logo ? logo : 'public/img/grafana_icon.svg'}`} alt="Grafana" />;
   // @PERCONA
-  return <img className={className} src={`${logo ? logo : 'public/img/icons/mono/pfw-logo.svg'}`} alt="Postgres1st WatchTower" />;
+  return (
+    <img
+      className={className}
+      src={`${logo ? logo : 'public/img/icons/mono/pfw-logo.svg'}`}
+      alt="Postgres1st WatchTower"
+    />
+  );
 };
 
 const LoginBackground: FC<BrandComponentProps> = ({ className, children }) => {

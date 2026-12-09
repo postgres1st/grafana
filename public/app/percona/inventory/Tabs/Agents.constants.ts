@@ -1,5 +1,3 @@
-import { SelectableValue } from '@grafana/data';
-
 import { AgentType } from '../Inventory.types';
 
 export const AGENTS_MAIN_COLUMNS = [
