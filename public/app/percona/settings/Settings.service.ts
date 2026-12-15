@@ -69,9 +69,9 @@ const toModel = (response: SettingsPayload): Settings => ({
   },
   publicAddress: response.pmm_public_address,
   advisorRunIntervals: {
-    rareInterval: response.advisor_run_intervals.rare_interval,
-    standardInterval: response.advisor_run_intervals.standard_interval,
-    frequentInterval: response.advisor_run_intervals.frequent_interval,
+    rareInterval: response.advisor_run_intervals?.rare_interval ?? '',
+    standardInterval: response.advisor_run_intervals?.standard_interval ?? '',
+    frequentInterval: response.advisor_run_intervals?.frequent_interval ?? '',
   },
   backupEnabled: response.backup_management_enabled,
   defaultRoleId: response.default_role_id,
