@@ -117,7 +117,7 @@ export interface SettingsPayload
   alerting_enabled: boolean;
   backup_management_enabled: boolean;
   azurediscover_enabled: boolean;
-  advisor_run_intervals: AdvisorRunIntervalsPayload;
+  advisor_run_intervals?: AdvisorRunIntervalsPayload;
   telemetry_summaries: string[];
   default_role_id: number;
   enable_access_control: boolean;
@@ -140,7 +140,7 @@ export interface SettingsPayload
   alerting_enabled: boolean;
   backup_management_enabled: boolean;
   azurediscover_enabled: boolean;
-  advisor_run_intervals: AdvisorRunIntervalsPayload;
+  advisor_run_intervals?: AdvisorRunIntervalsPayload;
   telemetry_summaries: string[];
   default_role_id: number;
   enable_access_control: boolean;
